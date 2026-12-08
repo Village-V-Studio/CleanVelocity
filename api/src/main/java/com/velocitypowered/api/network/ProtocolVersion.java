@@ -44,9 +44,19 @@ public enum ProtocolVersion implements Ordered<ProtocolVersion> {
     }
   },
   MINECRAFT_1_7_2(4,
-      "1.7.2", "1.7.3", "1.7.4", "1.7.5"),
+      "1.7.2", "1.7.3", "1.7.4", "1.7.5") {
+    @Override
+    public boolean isSupported() {
+      return false;
+    }
+  },
   MINECRAFT_1_7_6(5,
-      "1.7.6", "1.7.7", "1.7.8", "1.7.9", "1.7.10"),
+      "1.7.6", "1.7.7", "1.7.8", "1.7.9", "1.7.10") {
+    @Override
+    public boolean isSupported() {
+      return false;
+    }
+  },
   MINECRAFT_1_8(47,
       "1.8", "1.8.1", "1.8.2", "1.8.3", "1.8.4", "1.8.5", "1.8.6", "1.8.7", "1.8.8", "1.8.9"),
   MINECRAFT_1_9(107, "1.9"),
@@ -108,7 +118,7 @@ public enum ProtocolVersion implements Ordered<ProtocolVersion> {
   /**
    * Represents the lowest supported version.
    */
-  public static final ProtocolVersion MINIMUM_VERSION = MINECRAFT_1_7_2;
+  public static final ProtocolVersion MINIMUM_VERSION = MINECRAFT_1_8;
   /**
    * Represents the highest supported version.
    */

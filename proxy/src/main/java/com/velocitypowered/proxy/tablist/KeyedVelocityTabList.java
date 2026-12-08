@@ -176,7 +176,7 @@ public class KeyedVelocityTabList implements InternalTabList {
     // Packets are already forwarded on, so no need to do that here
     for (LegacyPlayerListItemPacket.Item item : packet.getItems()) {
       UUID uuid = item.getUuid();
-      assert uuid != null : "1.7 tab list entry given to modern tab list handler!";
+      assert uuid != null : "UUID-less tab list entry given to keyed tab list handler!";
 
       if (packet.getAction() != LegacyPlayerListItemPacket.ADD_PLAYER
               && !entries.containsKey(uuid)) {

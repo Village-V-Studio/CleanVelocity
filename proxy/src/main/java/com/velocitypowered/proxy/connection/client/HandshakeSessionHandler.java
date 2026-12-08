@@ -65,6 +65,14 @@ public class HandshakeSessionHandler implements MinecraftSessionHandler {
 
   @Override
   public boolean handle(final HandshakePacket handshake) {
+    final ProtocolVersion clientVersion = handshake.getProtocolVersion();
+    if (!clientVersion.isUnknown() && clientVersion.lessThan(ProtocolVersion.MINIMUM_VERSION)) {
+      // Minecraft 1.7.x and older are not supported: drop the connection silently, without a
+      // status response or a disconnect message, just like pre-1.7 legacy clients.
+      connection.close(true);
+      return true;
+    }
+
     final StateRegistry nextState = getStateForProtocol(handshake.getNextStatus());
     if (nextState == null) {
       LOGGER.error("{} provided invalid protocol {}", this, handshake.getNextStatus());
@@ -156,12 +164,6 @@ public class HandshakeSessionHandler implements MinecraftSessionHandler {
     if (handshake.getServerAddress().endsWith(LegacyForgeConstants.HANDSHAKE_HOSTNAME_TOKEN)
         && handshake.getProtocolVersion().lessThan(ProtocolVersion.MINECRAFT_1_13)) {
       return ConnectionTypes.LEGACY_FORGE;
-    } else if (handshake.getProtocolVersion().noGreaterThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      // 1.7 Forge will not notify us during handshake. UNDETERMINED will listen for
-      // incoming
-      // forge handshake attempts. Also sends a reset handshake packet on every
-      // transition.
-      return ConnectionTypes.UNDETERMINED_17;
     } else {
       // Note for future implementation: Forge 1.13+ identifies itself using a
       // slightly different

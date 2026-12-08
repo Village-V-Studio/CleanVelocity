@@ -32,7 +32,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
   private byte viewDistance;
   private int chatVisibility;
   private boolean chatColors;
-  private byte difficulty; // 1.7 Protocol
   private short skinParts;
   private int mainHand;
   private boolean textFilteringEnabled; // Added in 1.17
@@ -146,10 +145,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
     this.chatVisibility = ProtocolUtils.readVarInt(buf);
     this.chatColors = buf.readBoolean();
 
-    if (version.noGreaterThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      this.difficulty = buf.readByte();
-    }
-
     this.skinParts = buf.readUnsignedByte();
 
     if (version.noLessThan(ProtocolVersion.MINECRAFT_1_9)) {
@@ -178,10 +173,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
     buf.writeByte(viewDistance);
     ProtocolUtils.writeVarInt(buf, chatVisibility);
     buf.writeBoolean(chatColors);
-
-    if (version.noGreaterThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      buf.writeByte(difficulty);
-    }
 
     buf.writeByte(skinParts);
 
@@ -219,10 +210,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
             + 1       // chatVisibility
             + 1;      // chatColors
 
-    if (version.noGreaterThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      minLength += 1; // difficulty
-    }
-
     minLength += 1; // skinParts
 
     if (version.noLessThan(ProtocolVersion.MINECRAFT_1_9)) {
@@ -256,7 +243,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
     return viewDistance == that.viewDistance
         && chatVisibility == that.chatVisibility
         && chatColors == that.chatColors
-        && difficulty == that.difficulty
         && skinParts == that.skinParts
         && mainHand == that.mainHand
         && textFilteringEnabled == that.textFilteringEnabled
@@ -272,7 +258,6 @@ public class ClientSettingsPacket implements MinecraftPacket {
         viewDistance,
         chatVisibility,
         chatColors,
-        difficulty,
         skinParts,
         mainHand,
         textFilteringEnabled,

@@ -23,6 +23,7 @@ Original [Velocity](https://github.com/PaperMC/Velocity) by [PaperMC](https://pa
   - Connection & fallback tweaks: `connection-timeout`, `read-timeout`, `try = ["server"]`, `failover-on-unexpected-server-disconnect`;
   - Removed `bungee-plugin-message-channel` and `prevent-client-proxy-connections`;
   - Removed legacy Minecraft pre-1.7.2 ping and handshake protocol support (Minecraft 1.6.4 and older);
+  - Dropped Minecraft 1.7.x support (protocols 4 and 5): the minimum supported version is now 1.8, and the 1.7-only tab list, handshake and packet code was removed;
 - **Commands & Configuration:**
   - Removed legacy Configurate 3 compatibility module (Sponge Configurate 3 for outdated plugins);
   - Removed all built-in commands except `/server reload|stop`;
@@ -55,8 +56,9 @@ Original [Velocity](https://github.com/PaperMC/Velocity) by [PaperMC](https://pa
 - **Plugins relying on proxy classpath leakage:**
   - If an older plugin relies on internal libraries like `net.sf.jopt-simple`, `com.spotify:completable-futures`, `space.vectrix.flare`, or `com.moandjiezana.toml.Toml` (`toml4j`) being present in the proxy's runtime classpath (rather than shading them into its own jar), it will throw a `NoClassDefFoundError`. Modern plugins should always bundle their own internal dependencies.
   - Very old Velocity 1.x plugins that depend on Sponge Configurate 3 are not supported.
-- **Pre-1.7.2 Minecraft Clients (< 1.7.2):**
+- **Minecraft 1.7.x and older clients (< 1.8):**
   - Ancient legacy ping packets from Minecraft 1.6.4 or older are rejected at the network level.
+  - Minecraft 1.7.x clients are rejected with an "outdated client" message. The `ProtocolVersion.MINECRAFT_1_7_2` and `MINECRAFT_1_7_6` constants are kept in the API for plugin compatibility but are reported as unsupported.
 - **Command-line startup flags:**
   - CLI startup arguments (such as `--port`, `--haproxy`, `--add-server`, `--ignore-config-servers`, or `-h`/`--help`) are not parsed. Port binding, proxy protocol, and backend servers must be defined in `velocity.toml`.
 - **Built-in rate limiting and chat filtering:**

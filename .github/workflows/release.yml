@@ -58,7 +58,7 @@ jobs:
             **Full Changelog**: 
 
             Requires Java 25 or higher.
-            Velocity API - 4.3.1
+            Velocity API - 4.3.2-SNAPSHOT
           draft: false
           prerelease: false
           files: proxy/build/libs/CleanVelocity-${{ env.CLEAN_VERSION }}.jar

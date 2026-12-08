@@ -43,7 +43,6 @@ import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_4;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_5;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_6;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_21_9;
-import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_7_2;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_8;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_9;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_9_4;
@@ -146,22 +145,22 @@ public enum StateRegistry {
   HANDSHAKE {
     {
       serverbound.register(HandshakePacket.class, HandshakePacket::new,
-          map(0x00, MINECRAFT_1_7_2, false));
+          map(0x00, MINECRAFT_1_8, false));
     }
   },
   STATUS {
     {
       serverbound.register(
           StatusRequestPacket.class, () -> StatusRequestPacket.INSTANCE,
-          map(0x00, MINECRAFT_1_7_2, false));
+          map(0x00, MINECRAFT_1_8, false));
       serverbound.register(StatusPingPacket.class, StatusPingPacket::new,
-          map(0x01, MINECRAFT_1_7_2, false));
+          map(0x01, MINECRAFT_1_8, false));
 
       clientbound.register(
           StatusResponsePacket.class, StatusResponsePacket::new,
-          map(0x00, MINECRAFT_1_7_2, false));
+          map(0x00, MINECRAFT_1_8, false));
       clientbound.register(StatusPingPacket.class, StatusPingPacket::new,
-          map(0x01, MINECRAFT_1_7_2, false));
+          map(0x01, MINECRAFT_1_8, false));
     }
   },
   CONFIG {
@@ -283,7 +282,7 @@ public enum StateRegistry {
       clientbound.fallback = false;
 
       serverbound.register(TabCompleteRequestPacket.class, TabCompleteRequestPacket::new,
-          map(0x14, MINECRAFT_1_7_2, false),
+          map(0x14, MINECRAFT_1_8, false),
           map(0x01, MINECRAFT_1_9, false),
           map(0x02, MINECRAFT_1_12, false),
           map(0x01, MINECRAFT_1_12_1, false),
@@ -301,7 +300,7 @@ public enum StateRegistry {
       serverbound.register(
           LegacyChatPacket.class,
           LegacyChatPacket::new,
-          map(0x01, MINECRAFT_1_7_2, false),
+          map(0x01, MINECRAFT_1_8, false),
           map(0x02, MINECRAFT_1_9, false),
           map(0x03, MINECRAFT_1_12, false),
           map(0x02, MINECRAFT_1_12_1, false),
@@ -341,7 +340,7 @@ public enum StateRegistry {
       serverbound.register(
           ClientSettingsPacket.class,
           ClientSettingsPacket::new,
-          map(0x15, MINECRAFT_1_7_2, false),
+          map(0x15, MINECRAFT_1_8, false),
           map(0x04, MINECRAFT_1_9, false),
           map(0x05, MINECRAFT_1_12, false),
           map(0x04, MINECRAFT_1_12_1, false),
@@ -370,7 +369,7 @@ public enum StateRegistry {
       serverbound.register(
           PluginMessagePacket.class,
           PluginMessagePacket::new,
-          map(0x17, MINECRAFT_1_7_2, false),
+          map(0x17, MINECRAFT_1_8, false),
           map(0x09, MINECRAFT_1_9, false),
           map(0x0A, MINECRAFT_1_12, false),
           map(0x09, MINECRAFT_1_12_1, false),
@@ -390,7 +389,7 @@ public enum StateRegistry {
       serverbound.register(
           KeepAlivePacket.class,
           KeepAlivePacket::new,
-          map(0x00, MINECRAFT_1_7_2, false),
+          map(0x00, MINECRAFT_1_8, false),
           map(0x0B, MINECRAFT_1_9, false),
           map(0x0C, MINECRAFT_1_12, false),
           map(0x0B, MINECRAFT_1_12_1, false),
@@ -450,14 +449,14 @@ public enum StateRegistry {
       clientbound.register(
           LegacyChatPacket.class,
           LegacyChatPacket::new,
-          map(0x02, MINECRAFT_1_7_2, true),
+          map(0x02, MINECRAFT_1_8, true),
           map(0x0F, MINECRAFT_1_9, true),
           map(0x0E, MINECRAFT_1_13, true),
           map(0x0F, MINECRAFT_1_15, true),
           map(0x0E, MINECRAFT_1_16, true),
           map(0x0F, MINECRAFT_1_17, MINECRAFT_1_18_2, true));
       clientbound.register(TabCompleteResponsePacket.class, TabCompleteResponsePacket::new,
-          map(0x3A, MINECRAFT_1_7_2, false),
+          map(0x3A, MINECRAFT_1_8, false),
           map(0x0E, MINECRAFT_1_9, false),
           map(0x10, MINECRAFT_1_13, false),
           map(0x11, MINECRAFT_1_15, false),
@@ -516,7 +515,7 @@ public enum StateRegistry {
       clientbound.register(
           PluginMessagePacket.class,
           PluginMessagePacket::new,
-          map(0x3F, MINECRAFT_1_7_2, false),
+          map(0x3F, MINECRAFT_1_8, false),
           map(0x18, MINECRAFT_1_9, false),
           map(0x19, MINECRAFT_1_13, false),
           map(0x18, MINECRAFT_1_14, false),
@@ -534,7 +533,7 @@ public enum StateRegistry {
       clientbound.register(
           DisconnectPacket.class,
           () -> new DisconnectPacket(this),
-          map(0x40, MINECRAFT_1_7_2, false),
+          map(0x40, MINECRAFT_1_8, false),
           map(0x1A, MINECRAFT_1_9, false),
           map(0x1B, MINECRAFT_1_13, false),
           map(0x1A, MINECRAFT_1_14, false),
@@ -553,7 +552,7 @@ public enum StateRegistry {
       clientbound.register(
           KeepAlivePacket.class,
           KeepAlivePacket::new,
-          map(0x00, MINECRAFT_1_7_2, false),
+          map(0x00, MINECRAFT_1_8, false),
           map(0x1F, MINECRAFT_1_9, false),
           map(0x21, MINECRAFT_1_13, false),
           map(0x20, MINECRAFT_1_14, false),
@@ -575,7 +574,7 @@ public enum StateRegistry {
       clientbound.register(
           JoinGamePacket.class,
           JoinGamePacket::new,
-          map(0x01, MINECRAFT_1_7_2, false),
+          map(0x01, MINECRAFT_1_8, false),
           map(0x23, MINECRAFT_1_9, false),
           map(0x25, MINECRAFT_1_13, false),
           map(0x25, MINECRAFT_1_14, false),
@@ -597,7 +596,7 @@ public enum StateRegistry {
       clientbound.register(
           RespawnPacket.class,
           RespawnPacket::new,
-          map(0x07, MINECRAFT_1_7_2, true),
+          map(0x07, MINECRAFT_1_8, true),
           map(0x33, MINECRAFT_1_9, true),
           map(0x34, MINECRAFT_1_12, true),
           map(0x35, MINECRAFT_1_12_1, true),
@@ -765,7 +764,7 @@ public enum StateRegistry {
       clientbound.register(
           LegacyPlayerListItemPacket.class,
           LegacyPlayerListItemPacket::new,
-          map(0x38, MINECRAFT_1_7_2, false),
+          map(0x38, MINECRAFT_1_8, false),
           map(0x2D, MINECRAFT_1_9, false),
           map(0x2E, MINECRAFT_1_12_1, false),
           map(0x30, MINECRAFT_1_13, false),
@@ -890,10 +889,10 @@ public enum StateRegistry {
     {
       serverbound.register(ServerLoginPacket.class,
           ServerLoginPacket::new,
-          map(0x00, MINECRAFT_1_7_2, false));
+          map(0x00, MINECRAFT_1_8, false));
       serverbound.register(
           EncryptionResponsePacket.class, EncryptionResponsePacket::new,
-          map(0x01, MINECRAFT_1_7_2, false));
+          map(0x01, MINECRAFT_1_8, false));
       serverbound.register(
           LoginPluginResponsePacket.class, LoginPluginResponsePacket::new,
           map(0x02, MINECRAFT_1_13, false));
@@ -906,13 +905,13 @@ public enum StateRegistry {
 
       clientbound.register(
           DisconnectPacket.class, () -> new DisconnectPacket(this),
-          map(0x00, MINECRAFT_1_7_2, false));
+          map(0x00, MINECRAFT_1_8, false));
       clientbound.register(
           EncryptionRequestPacket.class, EncryptionRequestPacket::new,
-          map(0x01, MINECRAFT_1_7_2, false));
+          map(0x01, MINECRAFT_1_8, false));
       clientbound.register(
           ServerLoginSuccessPacket.class, ServerLoginSuccessPacket::new,
-          map(0x02, MINECRAFT_1_7_2, false));
+          map(0x02, MINECRAFT_1_8, false));
       clientbound.register(
           SetCompressionPacket.class, SetCompressionPacket::new,
           map(0x03, MINECRAFT_1_8, false));
@@ -968,7 +967,7 @@ public enum StateRegistry {
 
       Map<ProtocolVersion, ProtocolRegistry> mutableVersions = new EnumMap<>(ProtocolVersion.class);
       for (ProtocolVersion version : ProtocolVersion.values()) {
-        if (!version.isLegacy() && !version.isUnknown()) {
+        if (!version.isLegacy() && !version.isUnknown() && version.noLessThan(MINIMUM_VERSION)) {
           mutableVersions.put(version, new ProtocolRegistry(version));
         }
       }

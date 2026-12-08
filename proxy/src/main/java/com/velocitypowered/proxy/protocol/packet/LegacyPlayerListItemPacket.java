@@ -115,7 +115,7 @@ public class LegacyPlayerListItemPacket implements MinecraftPacket {
       ProtocolUtils.writeVarInt(buf, items.size());
       for (Item item : items) {
         UUID uuid = item.getUuid();
-        assert uuid != null : "UUID-less entry serialization attempt - 1.7 component!";
+        assert uuid != null : "UUID-less entry serialization attempt!";
 
         ProtocolUtils.writeUuid(buf, uuid);
         switch (action) {

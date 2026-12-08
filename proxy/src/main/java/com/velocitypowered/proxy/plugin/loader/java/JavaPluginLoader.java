@@ -213,7 +213,7 @@ public class JavaPluginLoader implements PluginLoader {
       SerializedPluginDescription.Dependency dependency) {
     return new PluginDependency(
         dependency.getId(),
-        null, // TODO Implement version matching in dependency annotation
+        null, // TO DO Implement version matching in dependency annotation
         dependency.isOptional());
   }
 }

@@ -20,7 +20,6 @@ package com.velocitypowered.proxy.protocol.packet;
 
 import com.velocitypowered.api.network.ProtocolVersion;
 import com.velocitypowered.api.util.GameProfile;
-import com.velocitypowered.api.util.UuidUtils;
 import com.velocitypowered.proxy.connection.MinecraftSessionHandler;
 import com.velocitypowered.proxy.protocol.MinecraftPacket;
 import com.velocitypowered.proxy.protocol.ProtocolUtils;
@@ -89,10 +88,8 @@ public class ServerLoginSuccessPacket implements MinecraftPacket {
       uuid = ProtocolUtils.readUuid(buf);
     } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
       uuid = ProtocolUtils.readUuidIntArray(buf);
-    } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      uuid = UUID.fromString(ProtocolUtils.readString(buf, 36));
     } else {
-      uuid = UuidUtils.fromUndashed(ProtocolUtils.readString(buf, 32));
+      uuid = UUID.fromString(ProtocolUtils.readString(buf, 36));
     }
     username = ProtocolUtils.readString(buf, 16);
 
@@ -117,10 +114,8 @@ public class ServerLoginSuccessPacket implements MinecraftPacket {
       ProtocolUtils.writeUuid(buf, uuid);
     } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_16)) {
       ProtocolUtils.writeUuidIntArray(buf, uuid);
-    } else if (version.noLessThan(ProtocolVersion.MINECRAFT_1_7_6)) {
-      ProtocolUtils.writeString(buf, uuid.toString());
     } else {
-      ProtocolUtils.writeString(buf, UuidUtils.toUndashed(uuid));
+      ProtocolUtils.writeString(buf, uuid.toString());
     }
     if (username == null) {
       throw new IllegalStateException("No username specified!");

@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 
 /**
- * Represents a 1.7 and above server list ping response. This class is immutable.
+ * Represents a 1.8 and above server list ping response. This class is immutable.
  */
 public final class ServerPing {
 

@@ -80,7 +80,7 @@ public class ComponentHolder {
       if (json != null) {
         component = ProtocolUtils.getJsonChatSerializer(version).deserialize(json);
       } else if (binaryTag != null) {
-        // TODO: replace this with adventure-text-serializer-nbt
+        // TO DO: replace this with adventure-text-serializer-nbt
         try {
           json = deserialize(binaryTag).toString();
           component = ProtocolUtils.getJsonChatSerializer(version).deserialize(json);
@@ -104,7 +104,7 @@ public class ComponentHolder {
 
   public BinaryTag getBinaryTag() {
     if (binaryTag == null) {
-      // TODO: replace this with adventure-text-serializer-nbt
+      // TO DO: replace this with adventure-text-serializer-nbt
       binaryTag = serialize(ProtocolUtils.getJsonChatSerializer(version).serializeToTree(getComponent()));
     }
     return binaryTag;
