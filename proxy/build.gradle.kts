@@ -16,15 +16,6 @@ tasks {
         exclude("**/com/velocitypowered/proxy/protocol/packet/**")
     }
 
-    withType<JavaCompile> {
-        options.compilerArgs.addAll(
-            listOf(
-                "-Alog4j.graalvm.groupId=${project.group}",
-                "-Alog4j.graalvm.artifactId=${project.name}"
-            )
-        )
-    }
-
     jar {
         manifest {
             attributes["Implementation-Title"] = "CleanVelocity"
@@ -59,15 +50,6 @@ tasks {
         workingDir = file("run").also(File::mkdirs)
         standardInput = System.`in` // Doesn't work?
     }
-
-    withType<JavaCompile>().configureEach {
-        options.compilerArgs.addAll(
-            listOf(
-                "-Alog4j.graalvm.groupId=${project.group}",
-                "-Alog4j.graalvm.artifactId=${project.name}"
-            )
-        )
-    }
 }
 
 dependencies {
@@ -92,7 +74,8 @@ dependencies {
     implementation(variantOf(libs.netty.transport.native.kqueue) { classifier("osx-x86_64") })
     implementation(variantOf(libs.netty.transport.native.kqueue) { classifier("osx-aarch_64") })
 
-    implementation(libs.terminalconsoleappender)
+    implementation(platform(libs.pearl.bom))
+    implementation(libs.pearl.console.log4j)
     runtimeOnly(libs.jline)
     runtimeOnly(libs.disruptor)
     implementation(libs.fastutil)
@@ -105,5 +88,5 @@ dependencies {
     testImplementation(libs.mockito)
 
     annotationProcessor(libs.auto.service)
-    annotationProcessor(libs.log4j.core)
+    annotationProcessor(libs.guava)
 }

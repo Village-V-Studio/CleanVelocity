@@ -41,6 +41,7 @@ dependencies {
 
     compileOnly(libs.auto.service.annotations)
     annotationProcessor(libs.auto.service)
+    annotationProcessor(libs.guava)
 }
 
 tasks {

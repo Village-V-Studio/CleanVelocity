@@ -69,6 +69,7 @@ import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.EventLoopGroup;
+import io.papermc.pearl.console.log4j.ConsoleShutdown;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -392,13 +393,13 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
       if (!configuration.validate()) {
         logger.error("Your configuration is invalid. Velocity will not start up until the errors "
             + "are resolved.");
-        LogManager.shutdown();
+        ConsoleShutdown.shutdown();
         System.exit(1);
       }
 
     } catch (Exception e) {
       logger.error("Unable to read/load/save your config.toml. The server will shut down.", e);
-      LogManager.shutdown();
+      ConsoleShutdown.shutdown();
       System.exit(1);
     }
   }
@@ -565,6 +566,7 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
     }
 
     Runnable shutdownProcess = () -> {
+      console.stopping();
       logger.info("Shutting down the proxy...");
 
       // Stop accepting new connections, but keep DNS available to pre-shutdown handlers.
@@ -622,9 +624,8 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
         Thread.currentThread().interrupt();
       }
 
-      // Since we manually removed the shutdown hook, we need to handle the shutdown
-      // ourselves.
-      LogManager.shutdown();
+      // Log4j's and JLine's own shutdown hooks are disabled; stop logging and restore the terminal.
+      ConsoleShutdown.shutdown();
 
       shutdown = true;
 
