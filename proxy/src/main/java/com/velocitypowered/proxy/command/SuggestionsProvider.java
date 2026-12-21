@@ -35,6 +35,7 @@ import com.velocitypowered.api.command.Command;
 import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.proxy.command.brigadier.VelocityArgumentCommandNode;
+import com.velocitypowered.proxy.command.builtin.CallbackCommand;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -157,7 +158,8 @@ final class SuggestionsProvider<S> {
       CompletableFuture<Suggestions> future = Suggestions.empty();
       final String alias = node.getName();
 
-      if (shouldConsider(alias, input) && node.canUse(source)) {
+      if (shouldConsider(alias, input) && node.canUse(source)
+          && !CallbackCommand.NAME.equals(alias)) {
         final CommandContextBuilder<S> context = contextSoFar.copy()
             .withNode(node, ALIAS_SUGGESTION_RANGE);
         if (node.canUse(context, reader)) {

@@ -41,6 +41,7 @@ import com.velocitypowered.api.util.Favicon;
 import com.velocitypowered.api.util.GameProfile;
 import com.velocitypowered.api.util.ProxyVersion;
 import com.velocitypowered.proxy.command.VelocityCommandManager;
+import com.velocitypowered.proxy.command.builtin.CallbackCommand;
 import com.velocitypowered.proxy.command.builtin.VelocityCommand;
 import com.velocitypowered.proxy.config.DefaultMessages;
 import com.velocitypowered.proxy.config.VelocityConfiguration;
@@ -264,6 +265,12 @@ public class VelocityServer implements ProxyServer, ForwardingAudience {
             .plugin(CleanVelocityVirtualPlugin.INSTANCE)
             .build(),
         velocityParentCommand);
+    final BrigadierCommand callbackCommand = CallbackCommand.create();
+    commandManager.register(
+        commandManager.metaBuilder(callbackCommand)
+            .plugin(CleanVelocityVirtualPlugin.INSTANCE)
+            .build(),
+        callbackCommand);
 
     this.doStartupConfigLoad();
 

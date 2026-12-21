@@ -104,9 +104,7 @@ import com.velocitypowered.proxy.util.collect.CappedSet;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.net.InetSocketAddress;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -894,32 +892,6 @@ public class ConnectedPlayer implements MinecraftConnectionAssociation, Player,
       return server.getServer(toTryName);
     }
     return Optional.empty();
-  }
-
-  /**
-   * Returns the list of servers that will be attempted when connecting or falling back.
-   *
-   * @return the list of server names to try
-   */
-  public List<String> getServersToTry() {
-    if (this.serversToTry == null || this.serversToTry.isEmpty()) {
-      return this.server.getConfiguration().getAttemptConnectionOrder();
-    }
-    return Collections.unmodifiableList(this.serversToTry);
-  }
-
-  /**
-   * Sets the list of servers that will be attempted when connecting or falling back.
-   *
-   * @param servers the list of server names to try, or {@code null} to reset to default
-   */
-  public void setServersToTry(@Nullable List<String> servers) {
-    if (servers == null) {
-      this.serversToTry = null;
-    } else {
-      this.serversToTry = new ArrayList<>(servers);
-    }
-    this.tryIndex = 0;
   }
 
   private static boolean hasSameName(RegisteredServer server, String name) {

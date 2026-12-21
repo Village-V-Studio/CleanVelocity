@@ -19,10 +19,8 @@
 package com.velocitypowered.proxy.config;
 
 import java.util.Collections;
-import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.ResourceBundle;
 
 /**
  * Protective fallback translation strings for CleanVelocity.
@@ -132,24 +130,5 @@ public final class DefaultMessages {
    */
   public static Map<String, String> getDefaults() {
     return DEFAULTS;
-  }
-
-  /**
-   * Creates a {@link ResourceBundle} containing all protective fallback messages.
-   *
-   * @return fallback resource bundle
-   */
-  public static ResourceBundle createResourceBundle() {
-    return new ResourceBundle() {
-      @Override
-      protected Object handleGetObject(final String key) {
-        return DEFAULTS.get(key);
-      }
-
-      @Override
-      public Enumeration<String> getKeys() {
-        return Collections.enumeration(DEFAULTS.keySet());
-      }
-    };
   }
 }

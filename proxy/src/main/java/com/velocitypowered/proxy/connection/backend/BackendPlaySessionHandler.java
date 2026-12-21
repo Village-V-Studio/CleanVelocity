@@ -35,6 +35,7 @@ import com.velocitypowered.api.proxy.messages.ChannelIdentifier;
 import com.velocitypowered.api.proxy.player.ResourcePackInfo;
 import com.velocitypowered.proxy.VelocityServer;
 import com.velocitypowered.proxy.command.CommandGraphInjector;
+import com.velocitypowered.proxy.command.builtin.CallbackCommand;
 import com.velocitypowered.proxy.connection.MinecraftConnection;
 import com.velocitypowered.proxy.connection.MinecraftSessionHandler;
 import com.velocitypowered.proxy.connection.client.ClientPlaySessionHandler;
@@ -353,13 +354,9 @@ public class BackendPlaySessionHandler implements MinecraftSessionHandler {
     final CommandGraphInjector<CommandSource> injector = server.getCommandManager().getInjector();
     injector.inject(rootNode, serverConn.getPlayer());
 
-    // In 1.21.6 a confirmation prompt was added when executing a command via
-    // `run_command` click
-    // action if the command is unknown. To prevent this prompt we have to send the
-    // command.
-    if (this.playerConnection.getProtocolVersion().lessThan(ProtocolVersion.MINECRAFT_1_21_6)) {
-      rootNode.removeChildByName("velocity:callback");
-    }
+    // The click-callback command is internal and never shown to players. On 1.21.6+ clients this
+    // means clicking a callback shows the vanilla "run unknown command?" confirmation prompt.
+    rootNode.removeChildByName(CallbackCommand.NAME);
 
     server.getEventManager().fire(
         new PlayerAvailableCommandsEvent(serverConn.getPlayer(), rootNode))
