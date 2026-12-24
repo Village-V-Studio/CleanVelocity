@@ -27,7 +27,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * A {@link ByteArrayDataOutput} equivalent to {@link ByteBufDataInput}.
+ * A {@link ByteArrayDataOutput} backed by a Netty {@link ByteBuf}.
  */
 public class ByteBufDataOutput extends OutputStream implements ByteArrayDataOutput {
 

@@ -20,17 +20,19 @@ Original [Velocity](https://github.com/PaperMC/Velocity) by [PaperMC](https://pa
   - Removed `[packet-limiter]` and connection rate limits (`login-ratelimit`);
 - **Networking & Systems:**
   - Removed `[query]`, `[forced-hosts]`, and `[ping-passthrough]` systems;
+  - Removed `announce-forge`: the proxy no longer advertises Forge/FML in the server list (Forge clients still connect normally);
   - Connection & fallback tweaks: `connection-timeout`, `read-timeout`, `try = ["server"]`, `failover-on-unexpected-server-disconnect`;
   - Removed `bungee-plugin-message-channel` and `prevent-client-proxy-connections`;
   - Removed legacy Minecraft pre-1.7.2 ping and handshake protocol support (Minecraft 1.6.4 and older);
   - Dropped Minecraft 1.7.x support (protocols 4 and 5): the minimum supported version is now 1.8, and the 1.7-only tab list, handshake and packet code was removed;
 - **Commands & Configuration:**
   - Removed legacy Configurate 3 compatibility module (Sponge Configurate 3 for outdated plugins);
-  - Removed all built-in commands except `/server reload|stop`;
+  - Removed all built-in commands except `/server reload|stop` (plus an internal, fully hidden command that only runs Adventure click callbacks);
   - Display settings removed: `motd`, `show-max-players`, `sample-players-in-ping`;
   - Removed bStats analytics and automatic creation of the `lang` and `plugins` folders;
   - Removed verbose address and command execution logging;
 - **Dependencies & Bytecode Cleanup:**
+  - Native encryption and compression now come from PaperMC's `crumple` library (upstream change); the old `velocity-native` module was removed;
   - Removed `jopt-simple` and `ProxyOptions` (command-line argument parsing);
   - Removed `com.spotify:completable-futures` (Spotify CompletableFuture utilities; replaced with standard Java `future.exceptionNow()`);
   - Removed `space.vectrix.flare:flare` and `flare-fastutil` (concurrent map utilities; replaced with standard Java `ConcurrentHashMap`);
@@ -56,11 +58,13 @@ Original [Velocity](https://github.com/PaperMC/Velocity) by [PaperMC](https://pa
 - **Plugins relying on proxy classpath leakage:**
   - If an older plugin relies on internal libraries like `net.sf.jopt-simple`, `com.spotify:completable-futures`, `space.vectrix.flare`, or `com.moandjiezana.toml.Toml` (`toml4j`) being present in the proxy's runtime classpath (rather than shading them into its own jar), it will throw a `NoClassDefFoundError`. Modern plugins should always bundle their own internal dependencies.
   - Very old Velocity 1.x plugins that depend on Sponge Configurate 3 are not supported.
+- **Plugins using removed API parts:**
+  - The Query API was removed (`ProxyQueryEvent`, `QueryResponse`), as well as `ProxyConfig` getters for removed settings (command/tab-complete rate limits, query, `announce-forge`, `prevent-client-proxy-connections`). Plugins that use them fail to load with `NoClassDefFoundError` / `NoSuchMethodError`.
 - **Minecraft 1.7.x and older clients (< 1.8):**
   - Ancient legacy ping packets from Minecraft 1.6.4 or older are rejected at the network level.
-  - Minecraft 1.7.x clients are rejected with an "outdated client" message. The `ProtocolVersion.MINECRAFT_1_7_2` and `MINECRAFT_1_7_6` constants are kept in the API for plugin compatibility but are reported as unsupported.
+  - Minecraft 1.7.x clients are silently disconnected at the handshake: no server list response and no disconnect message. The `ProtocolVersion.MINECRAFT_1_7_2` and `MINECRAFT_1_7_6` constants are kept in the API for plugin compatibility but are reported as unsupported.
 - **Command-line startup flags:**
-  - CLI startup arguments (such as `--port`, `--haproxy`, `--add-server`, `--ignore-config-servers`, or `-h`/`--help`) are not parsed. Port binding, proxy protocol, and backend servers must be defined in `velocity.toml`.
+  - CLI startup arguments (such as `--port`, `--haproxy`, `--add-server`, `--ignore-config-servers`, or `-h`/`--help`) are not parsed. Port binding, proxy protocol, and backend servers must be defined in `config.toml`.
 - **Built-in rate limiting and chat filtering:**
   - CleanVelocity does not filter illegal chat characters or throttle packet floods. Networks must use an external mitigation layer (firewall, DDoS protection, or security plugins).
 

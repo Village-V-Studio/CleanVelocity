@@ -11,6 +11,7 @@ jobs:
     env:
       FULL_VERSION: ""
       CLEAN_VERSION: ""
+      API_VERSION: ""
 
     steps:
       - name: Checkout repository
@@ -28,11 +29,8 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Apply Spotless Formatting
-        run: ./gradlew spotlessApply --no-daemon
-
       - name: Build with Gradle
-        run: ./gradlew :velocity-proxy:shadowJar --no-daemon
+        run: ./gradlew build :velocity-proxy:shadowJar --no-daemon
 
       - name: Parse Version
         id: parse_version
@@ -41,9 +39,11 @@ jobs:
           FULL_VERSION=$(grep "^version=" gradle.properties | cut -d'=' -f2)
           # Extract only the part before parenthesis for the release name
           CLEAN_VERSION=$(echo "$FULL_VERSION" | sed 's/(.*)//')
+          API_VERSION=$(grep "^velocityApiVersion=" gradle.properties | cut -d'=' -f2)
           
           echo "FULL_VERSION=$FULL_VERSION" >> $GITHUB_ENV
           echo "CLEAN_VERSION=$CLEAN_VERSION" >> $GITHUB_ENV
+          echo "API_VERSION=$API_VERSION" >> $GITHUB_ENV
 
       - name: Rename Release Jar
         run: |
@@ -58,7 +58,7 @@ jobs:
             **Full Changelog**: 
 
             Requires Java 25 or higher.
-            Velocity API - 4.4.2-SNAPSHOT
+            Velocity API - ${{ env.API_VERSION }}
           draft: false
           prerelease: false
           files: proxy/build/libs/CleanVelocity-${{ env.CLEAN_VERSION }}.jar
